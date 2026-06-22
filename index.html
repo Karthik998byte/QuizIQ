@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0D0D14" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>QuizIQ – Challenge Your Mind</title>
+  <meta name="description" content="QuizIQ is an interactive quiz platform with categories like Programming, Aptitude, and General Knowledge. Test your skills and track your progress." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== AUTH PAGE ===== -->
+  <div id="page-auth" class="page active">
+    <div class="auth-bg">
+      <div class="auth-blob blob-1"></div>
+      <div class="auth-blob blob-2"></div>
+      <div class="auth-blob blob-3"></div>
+    </div>
+  <div class="auth-split">
+
+    <!-- Image Panel (desktop) -->
+    <div class="auth-img-panel">
+      <img src="images/auth_hero.png" alt="QuizIQ Challenge" class="auth-hero-img" />
+      <div class="auth-img-overlay">
+        <div class="auth-img-badge">🧠 Smart Quiz Platform</div>
+        <h2 class="auth-img-title">Challenge Your Mind</h2>
+        <p class="auth-img-sub">Test your skills with timed questions across multiple categories</p>
+        <div class="auth-img-stats">
+          <div class="astat"><span>3+</span><small>Categories</small></div>
+          <div class="astat"><span>30+</span><small>Questions</small></div>
+          <div class="astat"><span>15s</span><small>Per Question</small></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Auth Form Panel -->
+    <div class="auth-container">
+      <div class="auth-brand">
+        <div class="brand-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="10" fill="url(#brandGrad)"/>
+            <path d="M8 12h16M8 16h10M8 20h12" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="24" cy="20" r="3" fill="#fff" opacity="0.8"/>
+            <defs>
+              <linearGradient id="brandGrad" x1="0" y1="0" x2="32" y2="32">
+                <stop stop-color="#6366f1"/>
+                <stop offset="1" stop-color="#8b5cf6"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="brand-name">QuizIQ</span>
+      </div>
+
+      <!-- Login Form -->
+      <div id="login-card" class="auth-card active">
+        <h1 class="auth-title">Welcome Back 👋</h1>
+        <p class="auth-subtitle">Sign in to continue your quiz journey</p>
+        <form id="login-form" novalidate>
+          <div class="form-group">
+            <label for="login-username">Username</label>
+            <div class="input-wrapper">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <input id="login-username" type="text" placeholder="Enter your username" autocomplete="username" />
+            </div>
+            <span class="field-error" id="login-username-err"></span>
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <div class="input-wrapper">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none"><rect x="3" y="11" width="18" height="11" rx="2" stroke="currentColor" stroke-width="2"/><path d="M7 11V7a5 5 0 0110 0v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <input id="login-password" type="password" placeholder="Enter your password" autocomplete="current-password" />
+              <button type="button" class="toggle-pw" onclick="togglePw('login-password', this)" aria-label="Toggle password">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/></svg>
+              </button>
+            </div>
+            <span class="field-error" id="login-password-err"></span>
+          </div>
+          <div class="form-msg" id="login-msg"></div>
+          <button type="submit" class="btn btn-primary btn-full" id="login-btn">
+            <span>Sign In</span>
+            <div class="btn-loader hidden" id="login-loader"></div>
+          </button>
+        </form>
+        <p class="auth-switch">Don't have an account? <a href="#" onclick="showCard('signup')">Create one</a></p>
+      </div>
+
+      <!-- Signup Form -->
+      <div id="signup-card" class="auth-card">
+        <h1 class="auth-title">Join QuizIQ 🚀</h1>
+        <p class="auth-subtitle">Create your account and start quizzing</p>
+        <form id="signup-form" novalidate>
+          <div class="form-group">
+            <label for="signup-username">Username</label>
+            <div class="input-wrapper">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <input id="signup-username" type="text" placeholder="Choose a username" autocomplete="username" />
+            </div>
+            <span class="field-error" id="signup-username-err"></span>
+          </div>
+          <div class="form-group">
+            <label for="signup-email">Email</label>
+            <div class="input-wrapper">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none"><rect x="2" y="4" width="20" height="16" rx="2" stroke="currentColor" stroke-width="2"/><path d="M2 8l10 6 10-6" stroke="currentColor" stroke-width="2"/></svg>
+              <input id="signup-email" type="email" placeholder="Enter your email" autocomplete="email" />
+            </div>
+            <span class="field-error" id="signup-email-err"></span>
+          </div>
+          <div class="form-group">
+            <label for="signup-password">Password</label>
+            <div class="input-wrapper">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none"><rect x="3" y="11" width="18" height="11" rx="2" stroke="currentColor" stroke-width="2"/><path d="M7 11V7a5 5 0 0110 0v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <input id="signup-password" type="password" placeholder="Create a password" autocomplete="new-password" />
+              <button type="button" class="toggle-pw" onclick="togglePw('signup-password', this)" aria-label="Toggle password">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/></svg>
+              </button>
+            </div>
+            <span class="field-error" id="signup-password-err"></span>
+          </div>
+          <div class="form-group">
+            <label for="signup-confirm">Confirm Password</label>
+            <div class="input-wrapper">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <input id="signup-confirm" type="password" placeholder="Re-enter your password" autocomplete="new-password" />
+            </div>
+            <span class="field-error" id="signup-confirm-err"></span>
+          </div>
+          <div class="form-msg" id="signup-msg"></div>
+          <button type="submit" class="btn btn-primary btn-full" id="signup-btn">
+            <span>Create Account</span>
+            <div class="btn-loader hidden" id="signup-loader"></div>
+          </button>
+        </form>
+        <p class="auth-switch">Already have an account? <a href="#" onclick="showCard('login')">Sign in</a></p>
+      </div>
+    </div><!-- /auth-container -->
+  </div><!-- /auth-split -->
+  </div><!-- /page-auth -->
+
+  <!-- ===== DASHBOARD PAGE ===== -->
+  <div id="page-dashboard" class="page">
+
+    <!-- ── Sidebar ─────────────────────────────────────────── -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-top">
+        <div class="sidebar-brand">
+          <div class="brand-icon sm">
+            <svg width="20" height="20" viewBox="0 0 32 32" fill="none">
+              <rect width="32" height="32" rx="10" fill="url(#sbBrandGrad)"/>
+              <path d="M8 12h16M8 16h10M8 20h12" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="24" cy="20" r="3" fill="#fff" opacity="0.8"/>
+              <defs>
+                <linearGradient id="sbBrandGrad" x1="0" y1="0" x2="32" y2="32">
+                  <stop stop-color="#6366f1"/><stop offset="1" stop-color="#8b5cf6"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <span class="sidebar-brand-name">QuizIQ</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="sidebar-link active" onclick="showPanel('home')">
+          <span class="sb-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          </span>
+          <span>Dashboard</span>
+        </button>
+        <button class="sidebar-link" onclick="showPanel('categories')">
+          <span class="sb-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 10h16M4 14h8M4 18h8"/><rect x="14" y="12" width="8" height="8" rx="1"/></svg>
+          </span>
+          <span>Categories</span>
+        </button>
+        <button class="sidebar-link" onclick="showPanel('history')">
+          <span class="sb-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </span>
+          <span>Quiz History</span>
+        </button>
+        <button class="sidebar-link" onclick="showPanel('performance')">
+          <span class="sb-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </span>
+          <span>Performance</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <button class="sidebar-logout" onclick="logout()">
+          <span class="sb-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          </span>
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ── Right Side (Topbar + Content) ──────────────────── -->
+    <div class="dash-right" id="main-content">
+
+      <!-- Top Navbar -->
+      <header class="dash-topbar">
+        <button class="topbar-hamburger" id="sidebar-toggle" onclick="toggleSidebar()" aria-label="Toggle sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="topbar-right">
+          <div class="topbar-user" onclick="toggleProfileDropdown()" id="topbar-user-btn">
+            <div class="topbar-avatar" id="topbar-avatar">U</div>
+            <div class="topbar-user-info">
+              <span class="topbar-username" id="nav-username">@user</span>
+              <span class="topbar-view-profile">View Profile ▾</span>
+            </div>
+          </div>
+          <!-- Profile Dropdown -->
+          <div class="profile-dropdown hidden" id="profile-dropdown">
+            <div class="profile-dropdown-header">
+              <div class="profile-dropdown-avatar" id="dropdown-avatar">U</div>
+              <div class="profile-dropdown-info">
+                <span class="profile-dropdown-name" id="dropdown-username">Username</span>
+                <span class="profile-dropdown-email" id="dropdown-email">email@example.com</span>
+              </div>
+            </div>
+            <div class="profile-dropdown-divider"></div>
+            <button class="profile-dropdown-item profile-logout-btn" onclick="logout()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+              Sign Out
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Scrollable Content -->
+      <main class="dashboard-main">
+
+        <!-- ══ PANEL: HOME ══ -->
+        <div id="panel-home" class="dash-panel-view active">
+
+          <!-- Hero Banner -->
+          <section class="dash-hero">
+            <div class="dash-hero-left">
+              <p class="hero-greeting" id="hero-greeting">Good Morning, <span id="hero-username-inline">there</span>! 👋</p>
+              <h2 class="hero-title">Ready to challenge yourself today?</h2>
+              <p class="hero-sub">Test your knowledge across 6 categories. Each quiz has 10 questions with 15 seconds per question.</p>
+              <button class="btn btn-white hero-cta-btn" onclick="showPanel('categories')">Start Quiz Now →</button>
+            </div>
+            <div class="dash-hero-right">
+              <div class="hero-score-ring">
+                <svg viewBox="0 0 120 120" width="120" height="120">
+                  <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="10"/>
+                  <circle cx="60" cy="60" r="50" fill="none" stroke="white" stroke-width="10"
+                    stroke-dasharray="314" id="hero-ring" stroke-dashoffset="314"
+                    stroke-linecap="round" transform="rotate(-90 60 60)"/>
+                </svg>
+                <div class="hero-ring-inner">
+                  <span class="hero-ring-score" id="hero-score">--</span>
+                  <span class="hero-ring-label">LAST SCORE</span>
+                </div>
+              </div>
+              <div class="hero-avatar-wrap"><div class="hero-avatar-emoji">🧑‍💻</div></div>
+            </div>
+          </section>
+
+          <!-- Stats Row -->
+          <div class="new-stats-row">
+            <div class="new-stat-card">
+              <div class="new-stat-icon" style="background:rgba(124,58,237,0.2)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              </div>
+              <div class="new-stat-body"><span class="new-stat-num" id="stat-played">0</span><span class="new-stat-lbl">Quizzes Played</span></div>
+            </div>
+            <div class="new-stat-card">
+              <div class="new-stat-icon" style="background:rgba(245,158,11,0.2)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </div>
+              <div class="new-stat-body"><span class="new-stat-num" id="stat-best">--</span><span class="new-stat-lbl">Best Score</span></div>
+            </div>
+            <div class="new-stat-card">
+              <div class="new-stat-icon" style="background:rgba(6,182,212,0.2)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#06B6D4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div class="new-stat-body"><span class="new-stat-num" id="stat-avg">--</span><span class="new-stat-lbl">Average Score</span></div>
+            </div>
+            <div class="new-stat-card">
+              <div class="new-stat-icon" style="background:rgba(236,72,153,0.2)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#EC4899" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+              </div>
+              <div class="new-stat-body"><span class="new-stat-num">6</span><span class="new-stat-lbl">Total Categories</span></div>
+            </div>
+          </div>
+
+          <!-- Feature Cards -->
+          <div class="new-feature-row">
+            <div class="new-feat-card" onclick="showPanel('categories')">
+              <div class="new-feat-icon" style="background:rgba(124,58,237,0.15)"><svg viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+              <h4 class="new-feat-title">Start Quiz</h4>
+              <p class="new-feat-sub">Jump into a timed quiz and test your knowledge</p>
+              <button class="btn new-feat-btn" style="background:#7C3AED" onclick="event.stopPropagation();showPanel('categories')">Start Now →</button>
+            </div>
+            <div class="new-feat-card" onclick="showPanel('categories')">
+              <div class="new-feat-icon" style="background:rgba(59,130,246,0.15)"><svg viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 10h16M4 14h8M4 18h8"/><rect x="14" y="12" width="8" height="8" rx="1"/></svg></div>
+              <h4 class="new-feat-title">Categories</h4>
+              <p class="new-feat-sub">Browse all 6 quiz topics and pick your challenge</p>
+              <button class="btn new-feat-btn" style="background:#3B82F6" onclick="event.stopPropagation();showPanel('categories')">Explore →</button>
+            </div>
+            <div class="new-feat-card" onclick="showPanel('history')">
+              <div class="new-feat-icon" style="background:rgba(16,185,129,0.15)"><svg viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+              <h4 class="new-feat-title">Quiz History</h4>
+              <p class="new-feat-sub">Review all your past scores and track progress</p>
+              <button class="btn new-feat-btn" style="background:#10B981" onclick="event.stopPropagation();showPanel('history')">View History →</button>
+            </div>
+            <div class="new-feat-card" onclick="showPanel('performance')">
+              <div class="new-feat-icon" style="background:rgba(249,115,22,0.15)"><svg viewBox="0 0 24 24" fill="none" stroke="#F97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+              <h4 class="new-feat-title">Performance</h4>
+              <p class="new-feat-sub">Analyze your quiz performance over time</p>
+              <button class="btn new-feat-btn" style="background:#F97316" onclick="event.stopPropagation();showPanel('performance')">View Stats →</button>
+            </div>
+          </div>
+
+          <!-- Bottom Row -->
+          <div class="dash-bottom-row">
+            <div class="dash-panel">
+              <div class="section-header">
+                <h3 class="section-title">Recent Activity</h3>
+                <span class="section-link" onclick="showPanel('history')">View All →</span>
+              </div>
+              <div id="recent-activity-list" class="recent-activity-list"><div class="activity-loading">Loading…</div></div>
+            </div>
+            <div class="dash-panel">
+              <div class="section-header">
+                <h3 class="section-title">Performance Overview</h3>
+                <span class="section-link" onclick="showPanel('performance')">View Full →</span>
+              </div>
+              <div class="chart-wrap"><canvas id="perf-chart"></canvas></div>
+            </div>
+          </div>
+
+
+        </div>
+
+        <!-- ══ PANEL: CATEGORIES ══ -->
+        <div id="panel-categories" class="dash-panel-view">
+          <div class="panel-header">
+            <h2 class="page-title">Choose a Category</h2>
+            <p class="page-subtitle">Select a topic · 10 questions · 15s each</p>
+          </div>
+          <div class="categories-grid" id="categories-grid">
+            <button class="category-card" onclick="selectCategory('programming', this)">
+              <div class="cat-top-bar cat-bar-purple"></div>
+              <div class="cat-img-wrap"><img src="images/cat_programming.png" alt="Programming" class="cat-img" loading="lazy"/><div class="cat-img-glow"></div></div>
+              <div class="cat-card-body"><div class="cat-emoji">💻</div><h3>Programming</h3><p>Data structures, algorithms &amp; languages</p><div class="cat-meta"><span>10 Questions</span><span>⏱ 15s each</span></div></div>
+              <div class="cat-selected-badge">✓ Selected</div>
+            </button>
+            <button class="category-card" onclick="selectCategory('aptitude', this)">
+              <div class="cat-top-bar cat-bar-amber"></div>
+              <div class="cat-img-wrap"><img src="images/cat_aptitude.png" alt="Aptitude" class="cat-img" loading="lazy"/><div class="cat-img-glow"></div></div>
+              <div class="cat-card-body"><div class="cat-emoji">🧮</div><h3>Aptitude</h3><p>Math, reasoning &amp; problem solving</p><div class="cat-meta"><span>10 Questions</span><span>⏱ 15s each</span></div></div>
+              <div class="cat-selected-badge">✓ Selected</div>
+            </button>
+            <button class="category-card" onclick="selectCategory('gk', this)">
+              <div class="cat-top-bar cat-bar-green"></div>
+              <div class="cat-img-wrap"><img src="images/cat_gk.png" alt="General Knowledge" class="cat-img" loading="lazy"/><div class="cat-img-glow"></div></div>
+              <div class="cat-card-body"><div class="cat-emoji">🌍</div><h3>General Knowledge</h3><p>Science, history, geography &amp; more</p><div class="cat-meta"><span>10 Questions</span><span>⏱ 15s each</span></div></div>
+              <div class="cat-selected-badge">✓ Selected</div>
+            </button>
+            <button class="category-card" onclick="selectCategory('science', this)">
+              <div class="cat-top-bar cat-bar-purple"></div>
+              <div class="cat-img-wrap"><img src="images/cat_science.png" alt="Science" class="cat-img" loading="lazy"/><div class="cat-img-glow"></div></div>
+              <div class="cat-card-body"><div class="cat-emoji">🔬</div><h3>Science</h3><p>Physics, chemistry, biology &amp; technology</p><div class="cat-meta"><span>10 Questions</span><span>⏱ 15s each</span></div></div>
+              <div class="cat-selected-badge">✓ Selected</div>
+            </button>
+            <button class="category-card" onclick="selectCategory('history', this)">
+              <div class="cat-top-bar cat-bar-amber"></div>
+              <div class="cat-img-wrap"><img src="images/cat_history.png" alt="History" class="cat-img" loading="lazy"/><div class="cat-img-glow"></div></div>
+              <div class="cat-card-body"><div class="cat-emoji">🏛️</div><h3>History</h3><p>World events, civilizations &amp; great leaders</p><div class="cat-meta"><span>10 Questions</span><span>⏱ 15s each</span></div></div>
+              <div class="cat-selected-badge">✓ Selected</div>
+            </button>
+            <button class="category-card" onclick="selectCategory('sports', this)">
+              <div class="cat-top-bar cat-bar-rose"></div>
+              <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=400&q=80" alt="Sports" class="cat-img" loading="lazy"/><div class="cat-img-glow"></div></div>
+              <div class="cat-card-body"><div class="cat-emoji">🏆</div><h3>Sports</h3><p>Athletics, teams, records &amp; world events</p><div class="cat-meta"><span>10 Questions</span><span>⏱ 15s each</span></div></div>
+              <div class="cat-selected-badge">✓ Selected</div>
+            </button>
+          </div>
+
+          <!-- Start Quiz Bar (appears after selection) -->
+          <div class="cat-start-bar hidden" id="cat-start-bar">
+            <div class="cat-start-bar-info">
+              <span class="cat-start-bar-emoji" id="cat-start-emoji">📝</span>
+              <div>
+                <div class="cat-start-bar-name" id="cat-start-name">Category</div>
+                <div class="cat-start-bar-meta">10 Questions · 15s each</div>
+              </div>
+            </div>
+            <button class="btn btn-primary cat-start-btn" onclick="beginSelectedQuiz()">
+              Start Quiz →
+            </button>
+          </div>
+        </div>
+
+        <!-- ══ PANEL: HISTORY ══ -->
+        <div id="panel-history" class="dash-panel-view">
+          <div class="panel-header">
+            <h2 class="page-title">Quiz History</h2>
+            <p class="page-subtitle">All your past attempts in one place</p>
+          </div>
+          <div id="history-list" class="history-list"></div>
+        </div>
+
+        <!-- ══ PANEL: PERFORMANCE ══ -->
+        <div id="panel-performance" class="dash-panel-view">
+          <div class="panel-header">
+            <h2 class="page-title">Performance</h2>
+            <p class="page-subtitle">Track your quiz scores and progress over time</p>
+          </div>
+          <div class="perf-stats-row">
+            <div class="perf-stat-card"><span class="perf-stat-num" id="perf-played">0</span><span class="perf-stat-lbl">Quizzes Played</span></div>
+            <div class="perf-stat-card"><span class="perf-stat-num perf-purple" id="perf-best">--</span><span class="perf-stat-lbl">Best Score</span></div>
+            <div class="perf-stat-card"><span class="perf-stat-num perf-amber" id="perf-avg">--</span><span class="perf-stat-lbl">Average Score</span></div>
+            <div class="perf-stat-card"><span class="perf-stat-num perf-green" id="perf-last">--</span><span class="perf-stat-lbl">Last Score</span></div>
+          </div>
+          <div class="perf-chart-card">
+            <div class="section-header"><h3 class="section-title">Score History</h3></div>
+            <div class="perf-chart-wrap"><canvas id="perf-full-chart"></canvas></div>
+          </div>
+          <div class="perf-breakdown-card">
+            <div class="section-header"><h3 class="section-title">Category Breakdown</h3></div>
+            <div id="perf-breakdown-list" class="perf-breakdown-list"><div class="activity-loading">Loading…</div></div>
+          </div>
+        </div>
+
+      </main>
+    </div><!-- /dash-right -->
+
+  </div><!-- /page-dashboard -->
+
+  <!-- Sidebar backdrop for mobile -->
+  <div id="sidebar-backdrop" class="sidebar-backdrop" onclick="toggleSidebar()"></div>
+
+  <!-- Toast container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- ===== CATEGORIES PAGE (legacy – kept for fallback) ===== -->
+  <div id="page-categories" class="page">
+    <nav class="navbar">
+      <button class="btn btn-ghost btn-sm" onclick="showPanel('home');navigateTo('dashboard')" id="cat-back-btn">← Back</button>
+      <div class="nav-brand"><span>Categories</span></div>
+      <div style="width:80px"></div>
+    </nav>
+    <main class="page-main">
+      <div class="page-header">
+        <h2 class="page-title">Choose a Category</h2>
+        <p class="page-subtitle">Select a topic you want to be tested on · 10 questions · 15s each</p>
+      </div>
+      <div class="categories-grid" id="categories-grid-page">
+
+        <button class="category-card reveal" onclick="startQuiz('programming')" id="cat-programming">
+          <div class="cat-top-bar cat-bar-purple"></div>
+          <div class="cat-img-wrap">
+            <img src="images/cat_programming.png" alt="Programming" class="cat-img" loading="lazy" />
+            <div class="cat-img-glow"></div>
+          </div>
+          <div class="cat-card-body">
+            <div class="cat-emoji">💻</div>
+            <h3>Programming</h3>
+            <p>Data structures, algorithms &amp; languages</p>
+            <div class="cat-meta"><span>10 Questions</span><span>⏱ 15s each</span></div>
+          </div>
+        </button>
+
+        <button class="category-card reveal reveal-delay-1" onclick="startQuiz('aptitude')" id="cat-aptitude">
+          <div class="cat-top-bar cat-bar-amber"></div>
+          <div class="cat-img-wrap">
+            <img src="images/cat_aptitude.png" alt="Aptitude" class="cat-img" loading="lazy" />
+            <div class="cat-img-glow"></div>
+          </div>
+          <div class="cat-card-body">
+            <div class="cat-emoji">🧮</div>
+            <h3>Aptitude</h3>
+            <p>Math, reasoning &amp; problem solving</p>
+            <div class="cat-meta"><span>10 Questions</span><span>⏱ 15s each</span></div>
+          </div>
+        </button>
+
+        <button class="category-card reveal reveal-delay-2" onclick="startQuiz('gk')" id="cat-gk">
+          <div class="cat-top-bar cat-bar-green"></div>
+          <div class="cat-img-wrap">
+            <img src="images/cat_gk.png" alt="General Knowledge" class="cat-img" loading="lazy" />
+            <div class="cat-img-glow"></div>
+          </div>
+          <div class="cat-card-body">
+            <div class="cat-emoji">🌍</div>
+            <h3>General Knowledge</h3>
+            <p>Science, history, geography &amp; more</p>
+            <div class="cat-meta"><span>10 Questions</span><span>⏱ 15s each</span></div>
+          </div>
+        </button>
+
+        <button class="category-card reveal" onclick="startQuiz('science')" id="cat-science">
+          <div class="cat-top-bar cat-bar-purple"></div>
+          <div class="cat-img-wrap">
+            <img src="images/cat_science.png" alt="Science" class="cat-img" loading="lazy" />
+            <div class="cat-img-glow"></div>
+          </div>
+          <div class="cat-card-body">
+            <div class="cat-emoji">🔬</div>
+            <h3>Science</h3>
+            <p>Physics, chemistry, biology &amp; technology</p>
+            <div class="cat-meta"><span>10 Questions</span><span>⏱ 15s each</span></div>
+          </div>
+        </button>
+
+        <button class="category-card reveal reveal-delay-1" onclick="startQuiz('history')" id="cat-history">
+          <div class="cat-top-bar cat-bar-amber"></div>
+          <div class="cat-img-wrap">
+            <img src="images/cat_history.png" alt="History" class="cat-img" loading="lazy" />
+            <div class="cat-img-glow"></div>
+          </div>
+          <div class="cat-card-body">
+            <div class="cat-emoji">🏛️</div>
+            <h3>History</h3>
+            <p>World events, civilizations &amp; great leaders</p>
+            <div class="cat-meta"><span>10 Questions</span><span>⏱ 15s each</span></div>
+          </div>
+        </button>
+
+        <button class="category-card reveal reveal-delay-2" onclick="startQuiz('sports')" id="cat-sports">
+          <div class="cat-top-bar cat-bar-rose"></div>
+          <div class="cat-img-wrap">
+            <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=400&q=80" alt="Sports" class="cat-img" loading="lazy" />
+            <div class="cat-img-glow"></div>
+          </div>
+          <div class="cat-card-body">
+            <div class="cat-emoji">🏆</div>
+            <h3>Sports</h3>
+            <p>Athletics, teams, records &amp; world events</p>
+            <div class="cat-meta"><span>10 Questions</span><span>⏱ 15s each</span></div>
+          </div>
+        </button>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ===== QUIZ PAGE ===== -->
+  <div id="page-quiz" class="page">
+    <nav class="navbar">
+      <button class="btn btn-ghost btn-sm" onclick="confirmQuit()" id="quiz-quit-btn">← Back</button>
+      <div class="nav-brand"><span id="quiz-category-label">Quiz</span></div>
+      <div class="timer-badge" id="timer-badge">
+        <svg viewBox="0 0 36 36" class="timer-svg">
+          <circle cx="18" cy="18" r="15" fill="none" stroke="rgba(37,99,235,0.15)" stroke-width="3"/>
+          <circle cx="18" cy="18" r="15" fill="none" stroke="#2563EB" stroke-width="3" stroke-dasharray="94.25" id="timer-ring" stroke-dashoffset="0" stroke-linecap="round" transform="rotate(-90 18 18)"/>
+        </svg>
+        <span id="timer-display">15</span>
+      </div>
+    </nav>
+    <main class="quiz-main">
+      <div class="quiz-progress-bar">
+        <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+      </div>
+      <div class="quiz-meta">
+        <span id="quiz-question-num">Question 1 of 10</span>
+        <span id="quiz-score-live">Score: 0</span>
+      </div>
+      <div class="quiz-card" id="quiz-card">
+        <p class="quiz-question" id="quiz-question-text"></p>
+        <div class="quiz-options" id="quiz-options"></div>
+      </div>
+      <div class="quiz-actions">
+        <button class="btn btn-primary" id="quiz-next-btn" onclick="nextQuestion()" disabled>
+          Next Question →
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <!-- ===== RESULT PAGE ===== -->
+  <div id="page-result" class="page">
+    <main class="result-main">
+      <div class="result-card" id="result-card">
+        <div class="result-confetti" id="result-confetti"></div>
+        <div class="result-emoji" id="result-emoji">🏆</div>
+        <h2 class="result-title" id="result-title">Quiz Complete!</h2>
+        <p class="result-category" id="result-category"></p>
+        <div class="result-score-wrap">
+          <div class="result-score-ring">
+            <svg viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(99,102,241,0.15)" stroke-width="12"/>
+              <circle cx="60" cy="60" r="52" fill="none" stroke="url(#scoreGrad)" stroke-width="12" stroke-dasharray="326.7" id="result-ring" stroke-dashoffset="326.7" stroke-linecap="round" transform="rotate(-90 60 60)"/>
+              <defs>
+                <linearGradient id="scoreGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop stop-color="#6366f1"/><stop offset="1" stop-color="#8b5cf6"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="result-score-inner">
+              <span class="result-score-num" id="result-score-num">0</span>
+              <span class="result-score-total" id="result-score-total">/10</span>
+            </div>
+          </div>
+        </div>
+        <div class="result-perf-badge" id="result-perf-badge">
+          <span id="result-perf-icon">⭐</span>
+          <span id="result-perf-text">Good</span>
+        </div>
+        <p class="result-message" id="result-message"></p>
+        <div class="result-actions">
+          <button class="btn btn-primary" onclick="restartQuiz()" id="restart-btn">🔄 Restart Quiz</button>
+          <button class="btn btn-outline" onclick="showPanel('categories')" id="other-cat-btn">📚 Other Categories</button>
+          <button class="btn btn-ghost" onclick="showPanel('home')" id="dashboard-btn-result">🏠 Dashboard</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ===== PERFORMANCE PAGE (legacy – kept for fallback) ===== -->
+  <div id="page-performance" class="page">
+    <nav class="navbar">
+      <button class="btn btn-ghost btn-sm" onclick="showPanel('home');navigateTo('dashboard')" id="perf-back-btn">← Back</button>
+      <div class="nav-brand"><span>Performance</span></div>
+      <div style="width:80px"></div>
+    </nav>
+    <main class="page-main">
+      <div class="page-header">
+        <h2 class="page-title">Your Performance</h2>
+        <p class="page-subtitle">Track your quiz scores and progress over time</p>
+      </div>
+
+      <!-- Stats summary -->
+      <div class="perf-stats-row" id="perf-stats-row">
+        <div class="perf-stat-card">
+          <span class="perf-stat-num" id="perf-played-page">0</span>
+          <span class="perf-stat-lbl">Quizzes Played</span>
+        </div>
+        <div class="perf-stat-card">
+          <span class="perf-stat-num perf-purple" id="perf-best-page">--</span>
+          <span class="perf-stat-lbl">Best Score</span>
+        </div>
+        <div class="perf-stat-card">
+          <span class="perf-stat-num perf-amber" id="perf-avg-page">--</span>
+          <span class="perf-stat-lbl">Average Score</span>
+        </div>
+        <div class="perf-stat-card">
+          <span class="perf-stat-num perf-green" id="perf-last-page">--</span>
+          <span class="perf-stat-lbl">Last Score</span>
+        </div>
+      </div>
+
+      <!-- Full chart -->
+      <div class="perf-chart-card">
+        <div class="section-header">
+          <h3 class="section-title">Score History</h3>
+          <span class="section-link" style="color:var(--text-3);cursor:default">All attempts</span>
+        </div>
+        <div class="perf-chart-wrap">
+          <canvas id="perf-full-chart-page"></canvas>
+        </div>
+      </div>
+
+      <!-- Category breakdown -->
+      <div class="perf-breakdown-card">
+        <div class="section-header">
+          <h3 class="section-title">Category Breakdown</h3>
+        </div>
+        <div id="perf-breakdown-list-page" class="perf-breakdown-list">
+          <div class="activity-loading">Loading…</div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Quit Confirm Modal -->
+  <div id="quit-modal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <h3>Quit Quiz?</h3>
+      <p>Your progress will be lost if you quit now.</p>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeModal()" id="modal-cancel">Cancel</button>
+        <button class="btn btn-danger" onclick="quitQuiz()" id="modal-confirm">Quit</button>
+      </div>
+    </div><!-- /modal-card -->
+  </div><!-- /quit-modal -->
+
+  <!-- Toast container (fallback if not already in body) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
